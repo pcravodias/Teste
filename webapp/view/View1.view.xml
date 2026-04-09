@@ -3,18 +3,32 @@
     xmlns:t="sap.ui.table"
     xmlns:tb="sap.m.OverflowToolbar"
     xmlns:f="sap.ui.layout.form"
-    xmlns="sap.m">
+    xmlns="sap.m"
+    xmlns:d="sap.ui.core.Control"
+    xmlns:m="sap.m">
 
 <Page id="page" title="{i18n>title}">
 
 
-        <VBox id="grelha" class="sapUiSmallMargin">        
+        <VBox id="grelha" class="sapUiSmallMargin"> 
+            <Button id="_IDGenButton" text="CARREGA AQUI" press="onPress"></Button>       
+
+            <VBox id="Vbox1"
+                class="sapUITinyMargin">
+                <Label id="label1" text="TiTULO" />
+                <Input id="Input1" />
+            </VBox>
+            
             <t:Table id="table1"
                 rows="{/GestaoContentorCabSet}"
                 threshold="10"
                 class="sapUITinyMargin"                
                 selectionMode="MultiToggle">
  
+				<t:noData>
+					<m:BusyIndicator id="ID1" class="sapUiMediumMargin"/>
+				</t:noData>
+
 
                 <t:columns>         
                     <t:Column id="c1" sortProperty="WERKS">
