@@ -1,0 +1,52 @@
+<mvc:View controllerName="teste.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns:t="sap.ui.table"
+    xmlns:tb="sap.m.OverflowToolbar"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+
+<Page id="page" title="{i18n>title}">
+
+
+        <VBox id="grelha" class="sapUiSmallMargin">        
+            <t:Table id="table1"
+                rows="{/GestaoContentorCabSet}"
+                threshold="10"
+                class="sapUITinyMargin"                
+                selectionMode="MultiToggle">
+ 
+
+                <t:columns>         
+                    <t:Column id="c1" sortProperty="WERKS">
+                        <Label id="Centro" text="Centro"/>
+                        <t:template>
+                            <Text id="werks" text="{WERKS}" wrapping="false"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column id="c2" sortProperty="DOCID" filterProperty="DOCID" autoResizable="true">
+                        <Label id="Documento" text="Documento"/>
+                        <t:template>
+                            <Text id="DOCID" text="{DOCID}" wrapping="false"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column id="c3" sortProperty="LIFNR" filterProperty="LIFNR" autoResizable="true">
+                        <Label id= "Fornecedor" text="Fornecedor"/>
+                        <t:template>
+                            <Text id="LIFNR" text="{LIFNR}" wrapping="false"/>
+                        </t:template>
+                    </t:Column>
+
+                    <t:Column id="c4" sortProperty="MATRICULA" filterProperty="MATRICULA" autoResizable="true">
+                        <Label id="Matricula" text="Matricula"/>
+                        <t:template>
+                            <Text id="MATRICULA" text="{MATRICULA}" wrapping="false"/>
+                        </t:template>
+                    </t:Column>
+
+                </t:columns>
+            </t:Table>
+        </VBox>
+    </Page>
+</mvc:View>
